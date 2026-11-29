@@ -947,8 +947,15 @@ The most transferable lesson might be the boring one. Before you trust a capacit
 the generator offered the load, that the wire carried it, and that your checker measured what it
 claims. Ours didn't, at first.
 
-Later runs on DigitalOcean are published as [capacity evidence](/evidence/), down to each run's gates
-and per-second readings. A DigitalOcean result isn't a CAX11 result.
+The first DigitalOcean campaign used two Singapore pairs. The 1-vCPU, 1 GB game host passed two of
+three five-minute confirmations at 100 players. Game socket drops failed the third. The 2-vCPU,
+2 GB game host passed the one-minute trial at 125 players and failed at 150. At 130, uncertain
+socket-drop timing made the refinement inconclusive and ended the search. Capacity remains
+unconfirmed on both pairs.
+
+The [DigitalOcean evidence pages](/evidence/) show every trial, gate threshold and per-second
+reading. These results apply to the recorded Singapore conditions. The CAX11 findings above
+come from a separate campaign.
 
 ---
 
