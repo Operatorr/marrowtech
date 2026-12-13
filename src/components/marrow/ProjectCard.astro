@@ -11,7 +11,7 @@ interface Props {
   status?: 'live' | 'dev' | 'idea';
   domain?: string;
   href?: string;
-  tone?: 'blue' | 'violet' | 'ember' | 'paper' | 'talk' | 'ocean' | 'translate' | 'obsidian';
+  tone?: 'blue' | 'violet' | 'ember' | 'paper' | 'talk' | 'widing' | 'translate' | 'obsidian' | 'kinrai';
   glyph?: string;
   /* URL to auto-screenshot for the media area (via Microlink). Falls back
      to `glyph` if the capture fails to load. */
@@ -43,8 +43,7 @@ const {
 
 const STATUS_LABEL = { live: 'Live', dev: 'In dev', idea: 'Concept' } as const;
 
-const TONE_CLASS = { violet: 'mt-pcard-violet', ember: 'mt-pcard-ember', paper: 'mt-pcard-paper', talk: 'mt-pcard-talk', ocean: 'mt-pcard-ocean', translate: 'mt-pcard-translate', obsidian: 'mt-pcard-obsidian' } as const;
-const cls = ['mt-pcard', TONE_CLASS[tone as keyof typeof TONE_CLASS] ?? '', className]
+const cls = ['mt-pcard', tone !== 'blue' && `mt-pcard-${tone}`, className]
   .filter(Boolean)
   .join(' ');
 

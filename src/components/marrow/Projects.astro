@@ -1,6 +1,6 @@
 ---
 /* marrowtech — the showcase grid (ported from design_system hub/Projects.jsx).
-   Five projects, each styled to match its site. */
+   Each project is styled to match its site. */
 import SectionMarker from './SectionMarker.astro';
 import ProjectCard from './ProjectCard.astro';
 ---
@@ -9,7 +9,7 @@ import ProjectCard from './ProjectCard.astro';
   <div class="hub-section-head">
     <SectionMarker index="01" label="Work" kana="作品" />
     <p class="hub-section-lead">
-      Five things I've built and maintain — from idea to production. Click to visit.
+      Six things I've built and maintain — from idea to production. Click to visit.
     </p>
   </div>
 
@@ -63,12 +63,12 @@ import ProjectCard from './ProjectCard.astro';
       status="live"
       domain="widing.dev"
       href="https://widing.dev"
-      tone="ocean"
+      tone="widing"
       glyph="履"
       previewImage="/previews/widing-dev.webp"
-      cta="Read CV"
-      description="My résumé: experience, tech stack, and how I got here."
-      tags={['CV', 'About', 'Contact']}
+      cta="View portfolio"
+      description="My work as a solutions architect and founding engineer, from ERP systems to interfaces for AI agents."
+      tags={['Projects', 'Commit history', 'Résumé']}
     />
 
     <ProjectCard
@@ -84,6 +84,21 @@ import ProjectCard from './ProjectCard.astro';
       cta="Translate"
       description="Translation with control over tone, dialect, and formality, plus explanations of words and grammar."
       tags={['React', 'TypeScript', 'Cloudflare', 'AI']}
+    />
+
+    <ProjectCard
+      index="06"
+      name="KinRai"
+      kana="食事"
+      status="live"
+      domain="kinrai.marrowtech.app"
+      href="https://kinrai.marrowtech.app/"
+      tone="kinrai"
+      glyph="食"
+      previewImage="/previews/kinrai.webp"
+      cta="Find food"
+      description="Swipe through Bangkok restaurants that are open now, browse menus, and order on Grab."
+      tags={['Vite', 'PWA', 'Grab']}
     />
   </div>
 </section>
