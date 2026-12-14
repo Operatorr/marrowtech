@@ -2,6 +2,7 @@
 /* marrowtech — contact + footer over an ASCII field
    (ported from design_system hub/Contact.jsx). Shared site footer. */
 import SectionMarker from './SectionMarker.astro';
+import Analytics from '../Analytics.astro';
 import Button from './Button.astro';
 import { AUTHOR, LOCATION, CONTACT_EMAIL, CV_URL, GITHUB_URL, LINKEDIN_URL, X_URL } from '../../consts';
 
@@ -38,6 +39,10 @@ const year = new Date().getFullYear();
   <div class="hub-foot">
     <span class="hub-foot-word">骨 marrowtech</span>
     <span class="hub-foot-meta">© {year} {AUTHOR} · {LOCATION}</span>
-    <span class="hub-foot-meta jp">作品集</span>
+    <nav class="hub-foot-links" aria-label="Site information">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <Analytics />
+    </nav>
   </div>
 </footer>

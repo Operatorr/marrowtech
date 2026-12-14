@@ -19,13 +19,13 @@
   display: flex; align-items: center; justify-content: space-between;
 }
 .hub-nav.is-scrolled {
-  background: rgba(11,13,17,0.72);
+  background: rgba(11,13,17,0.94);
   backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid var(--border-subtle);
 }
 .hub-logo { display: inline-flex; align-items: center; gap: 10px; }
 .hub-logo-mark {
-  font-family: var(--font-jp); font-size: 20px; color: var(--accent);
+  font-family: var(--font-jp); font-size: 20px; color: var(--text-accent);
   line-height: 1; transform: translateY(-1px);
 }
 .hub-logo-word {
@@ -40,7 +40,15 @@
 }
 .hub-nav-links a:hover, .hub-nav-links a[aria-current="page"] { color: var(--text-primary); }
 .hub-nav-links .jp { font-family: var(--font-jp); font-size: 11px; color: var(--text-faint); letter-spacing: .14em; }
-@media (max-width: 760px) { .hub-nav-links { display: none; } }
+@media (max-width: 760px) {
+  :root { --header-h: 100px; }
+  .hub-nav { background: var(--surface-bg); }
+  .hub-nav-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 56px 44px; }
+  .hub-nav-right { grid-row: 1; grid-column: 2; }
+  .hub-nav-links { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 8px; }
+  .hub-nav-links a { align-items: center; min-height: 44px; }
+  .hub-nav-links .jp { display: none; }
+}
 
 /* ---------------- HERO ---------------- */
 .hub-hero {
@@ -53,7 +61,7 @@
 .hub-hero-veil {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(80% 70% at 18% 40%, rgba(11,13,17,0.78) 0%, rgba(11,13,17,0.35) 45%, transparent 75%),
+    linear-gradient(to right, rgba(11,13,17,.9), rgba(11,13,17,.72) 40%, transparent 85%),
     linear-gradient(to top, var(--ink-900) 2%, transparent 38%),
     linear-gradient(to bottom, rgba(11,13,17,0.55) 0%, transparent 24%);
 }
@@ -62,6 +70,11 @@
   z-index: 1; writing-mode: vertical-rl; text-orientation: upright;
   font-family: var(--font-jp); letter-spacing: .35em; font-size: clamp(13px, 1.4vw, 17px);
   color: var(--text-faint); opacity: .8; pointer-events: none; user-select: none;
+}
+@media (max-width: 900px) {
+  .hub-hero-bg { opacity: .38; }
+  .hub-hero-kana { display: none; }
+  .hub-hero-veil { background: linear-gradient(to right, rgba(11,13,17,.8), transparent); }
 }
 .hub-hero-shell {
   position: relative; z-index: 2;
@@ -85,10 +98,11 @@
   color: var(--text-primary); margin-bottom: 28px;
 }
 .hub-hero-title .ln { display: block; min-height: 1em; }
+.hub-hero-title .pending { visibility: hidden; }
 .hub-hero-title .accent { color: var(--text-secondary); }
 .hub-hero-title .cr {
-  display: inline-block; width: .5em; height: .82em; background: var(--accent);
-  margin-left: .06em; vertical-align: -0.06em;
+  position: absolute; width: .5em; height: .82em; background: var(--accent);
+  margin: .07em 0 0 .06em;
   animation: mt-caret var(--caret-blink) steps(1) infinite;
 }
 .hub-hero-sub {
@@ -193,7 +207,7 @@
 }
 .hub-contact-mail {
   font-family: var(--font-mono); font-size: clamp(1.1rem, 3vw, 1.9rem);
-  color: var(--accent-hover); letter-spacing: -0.01em; border-bottom: 1px solid transparent;
+  color: var(--text-accent); letter-spacing: -0.01em; border-bottom: 1px solid transparent;
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast);
 }
 .hub-contact-mail:hover { color: var(--blue-300); border-color: var(--blue-300); }
@@ -207,7 +221,9 @@
 }
 .hub-foot-word { font-family: var(--font-display); font-weight: var(--weight-medium); color: var(--text-secondary); letter-spacing: -0.01em; }
 .hub-foot-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
-.hub-foot-meta.jp { font-family: var(--font-jp); letter-spacing: .24em; }
+.hub-foot-links { display: flex; flex-wrap: wrap; align-items: start; gap: 24px; font-size: var(--text-sm); color: var(--text-secondary); }
+.hub-foot-links > a { padding: 12px 0; }
+.hub-foot-links a:hover { color: var(--text-primary); text-decoration: underline; }
 
 /* ---------------- BLOG INDEX PAGE ---------------- */
 .hub-page {
@@ -223,18 +239,19 @@
 .hub-page-lead {
   margin-top: 20px; font-size: var(--text-lead); line-height: 1.5; color: var(--text-secondary);
 }
+.hub-page-lead + .mt-prose { margin-top: 16px; }
 .hub-blog-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
 }
 @media (max-width: 900px) { .hub-blog-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .hub-blog-grid { grid-template-columns: 1fr; } }
 /* feature the first/latest post across the full row */
-.hub-blog-grid > .mt-post.is-feature { grid-column: 1 / -1; }
+.mt-post.is-feature { grid-column: 1 / -1; }
 @media (min-width: 901px) {
-  .hub-blog-grid > .mt-post.is-feature { display: grid; grid-template-columns: 1.1fr 1fr; padding: 0; }
-  .hub-blog-grid > .mt-post.is-feature .mt-post-media { margin: 0; height: 100%; min-height: 300px; border-bottom: none; border-right: 1px solid var(--border-subtle); }
-  .hub-blog-grid > .mt-post.is-feature .mt-post-body { padding: 30px; display: flex; flex-direction: column; }
-  .hub-blog-grid > .mt-post.is-feature .mt-post-title { font-size: var(--text-xl); }
+  .mt-post.is-feature { display: grid; grid-template-columns: 1.1fr 1fr; padding: 0; }
+  .mt-post.is-feature .mt-post-media { margin: 0; height: 100%; min-height: 300px; border-bottom: none; border-right: 1px solid var(--border-subtle); }
+  .mt-post.is-feature .mt-post-body { padding: 30px; display: flex; flex-direction: column; }
+  .mt-post.is-feature .mt-post-title { font-size: var(--text-xl); }
 }
 .mt-post-body { display: contents; }
 
@@ -283,7 +300,7 @@
 .mt-prose h2 { font-size: var(--text-lg); }
 .mt-prose h3 { font-size: var(--text-h); }
 .mt-prose h4 { font-size: var(--text-lead); }
-.mt-prose a { color: var(--text-accent); text-decoration: none; border-bottom: 1px solid rgba(79,107,255,.4);
+.mt-prose a { color: var(--text-accent); text-decoration: underline; text-underline-offset: .18em;
   transition: color var(--dur-fast), border-color var(--dur-fast); }
 .mt-prose a:hover { color: var(--blue-300); border-color: var(--blue-300); }
 .mt-prose strong, .mt-prose b { color: var(--text-primary); font-weight: var(--weight-bold); }

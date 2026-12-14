@@ -3,11 +3,17 @@
    Each project is styled to match its site. */
 import SectionMarker from './SectionMarker.astro';
 import ProjectCard from './ProjectCard.astro';
+import domarrow from '../../assets/previews/domarrow.webp';
+import marrowtalk from '../../assets/previews/marrowtalk.webp';
+import omega from '../../assets/previews/omega.webp';
+import widing from '../../assets/previews/widing-dev.webp';
+import translate from '../../assets/previews/vibe-translate.webp';
+import kinrai from '../../assets/previews/kinrai.webp';
 ---
 
 <section class="hub-section" id="work">
   <div class="hub-section-head">
-    <SectionMarker index="01" label="Work" kana="作品" />
+    <h2><SectionMarker index="01" label="Work" kana="作品" /></h2>
     <p class="hub-section-lead">
       Six things I've built and maintain — from idea to production. Click to visit.
     </p>
@@ -23,7 +29,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://domarrow.app"
       tone="paper"
       glyph="管"
-      preview="https://domarrow.app"
+      previewImage={domarrow}
       description="Project management for small teams: boards, sprints, and not much else."
       tags={['TypeScript', 'React', 'Node', 'Postgres']}
     />
@@ -37,7 +43,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://marrowtalk.com"
       tone="talk"
       glyph="交"
-      previewImage="/previews/marrowtalk.webp"
+      previewImage={marrowtalk}
       description="A social space for short posts, community discussions, and real-time chat."
       tags={['React', 'TanStack Start', 'Cloudflare', 'WebSocket']}
     />
@@ -51,7 +57,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://omega.marrowtech.app"
       tone="obsidian"
       glyph="残"
-      preview="https://omega.marrowtech.app"
+      previewImage={omega}
       description="Real-time multiplayer. A Godot client, a server core in Rust and a Go API gluing it all together."
       tags={['Godot', 'Rust', 'Go', 'Multiplayer']}
     />
@@ -65,7 +71,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://widing.dev"
       tone="widing"
       glyph="履"
-      previewImage="/previews/widing-dev.webp"
+      previewImage={widing}
       cta="View portfolio"
       description="My work as a solutions architect and founding engineer, from ERP systems to interfaces for AI agents."
       tags={['Projects', 'Commit history', 'Résumé']}
@@ -80,7 +86,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://translate.marrowtech.app/"
       tone="translate"
       glyph="訳"
-      previewImage="/previews/vibe-translate.webp"
+      previewImage={translate}
       cta="Translate"
       description="Translation with control over tone, dialect, and formality, plus explanations of words and grammar."
       tags={['React', 'TypeScript', 'Cloudflare', 'AI']}
@@ -95,7 +101,7 @@ import ProjectCard from './ProjectCard.astro';
       href="https://kinrai.marrowtech.app/"
       tone="kinrai"
       glyph="食"
-      previewImage="/previews/kinrai.webp"
+      previewImage={kinrai}
       cta="Find food"
       description="Swipe through Bangkok restaurants that are open now, browse menus, and order on Grab."
       tags={['Vite', 'PWA', 'Grab']}

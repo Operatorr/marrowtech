@@ -36,7 +36,7 @@
   --blue-600:  #2a11e6;
   --blue-500:  #290cff;  /* primary accent */
   --blue-400:  #4830ff;  /* hover */
-  --blue-300:  #715eff;  /* on dark, soft */
+  --blue-300:  #a7b3ff;  /* on dark, soft */
   --blue-glow: rgba(41, 12, 255, 0.45);
 
   /* ---- Accent: violet (secondary) ---- */
@@ -71,10 +71,10 @@
   /* Text on ink */
   --text-primary:     var(--bone-100);
   --text-secondary:   var(--slate-300);
-  --text-muted:       var(--slate-500);
-  --text-faint:       var(--slate-600);
+  --text-muted:       #9da3b1;
+  --text-faint:       var(--slate-400);
   --text-inverse:     var(--ink-900);     /* text on paper */
-  --text-accent:      var(--blue-400);
+  --text-accent:      #9caaff;
 
   /* Borders / hairlines */
   --border-subtle:   rgba(243, 239, 231, 0.07);
@@ -103,10 +103,10 @@
      ============================================================ */
 
   /* ---- Families ---- */
-  --font-display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-sans:    "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "IBM Plex Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:    "IBM Plex Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-mono:    "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
-  --font-jp:      "IBM Plex Sans JP", "IBM Plex Sans", sans-serif;
+  --font-jp:      "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
 
   /* ---- Weights ---- */
   --weight-light:    300;
@@ -182,7 +182,7 @@
   --shadow-inset-top: inset 0 1px 0 rgba(243,239,231,0.06);
 
   /* ---- Focus ring ---- */
-  --ring: 0 0 0 2px var(--ink-900), 0 0 0 4px var(--blue-500);
+  --ring: 0 0 0 2px var(--ink-900), 0 0 0 4px var(--blue-300);
 
   /* ---- Layout ---- */
   --container:      1280px;

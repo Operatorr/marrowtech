@@ -1,12 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { publishedPosts } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import SectionMarker from '../../components/marrow/SectionMarker.astro';
 import PostCard from '../../components/marrow/PostCard.astro';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = await publishedPosts();
 
 const description = 'Notes on what I build — engineering, tooling and the occasional teardown.';
 ---
@@ -17,6 +15,7 @@ const description = 'Notes on what I build — engineering, tooling and the occa
       <SectionMarker label="Journal" kana="日誌" tone="violet" />
       <h1 class="hub-page-title">Writing & field notes.</h1>
       <p class="hub-page-lead">{description}</p>
+      <p class="mt-prose"><a href="/evidence/">Browse Omega Realm load-test results</a></p>
     </div>
 
     <div class="hub-blog-grid">

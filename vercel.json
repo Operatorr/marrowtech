@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/blog/omega-load-testing", "destination": "/evidence/", "permanent": false },
+    { "source": "/blog/digitalocean-evidence-publication-fixture", "destination": "/blog/", "permanent": false }
+  ]
+}

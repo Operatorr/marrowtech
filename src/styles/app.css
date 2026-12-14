@@ -1,20 +1,5 @@
-/* ============================================================
-   marrowtech — STYLE ENTRY
-   Import order matters: fonts → tokens → base → components → hub.
-   This is the single stylesheet the site links (via BaseHead).
-   ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap');
-/* DoMarrow brand faces — used only by the "paper" project card, which
-   mirrors domarrow.app (Crimson Pro display + Manrope text). */
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap');
-/* KinRai's rounded headings and menu text. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600&display=swap');
-/* MarrowTalk's orange-on-black brand: Archivo + Inter. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap');
-/* Omega Realm brand faces — used only by the "obsidian" project card, which
-   mirrors omega.marrowtech.app (engraved Cinzel display + Rajdhani text). */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
 
 @import './tokens.css';
 @import './base.css';

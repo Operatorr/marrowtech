@@ -26,9 +26,9 @@ const cls = [vert ? 'mt-marker-vert' : 'mt-marker', tone === 'violet' ? 'mt-mark
   .join(' ');
 ---
 
-<div class={cls}>
+<span class={cls}>
   {index != null && <span class="mt-marker-idx">{index}</span>}
   {label && <span class="mt-marker-label">{label}</span>}
   {rule && <span class="mt-marker-rule"></span>}
   {kana && <span class="mt-marker-kana">{kana}</span>}
-</div>
+</span>

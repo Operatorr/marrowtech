@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/marrow/Button.astro';
+import SectionMarker from '../components/marrow/SectionMarker.astro';
+---
+
+<Base title="Page not found — marrowtech" description="Find Alexander Widing’s projects and journal.">
+  <div class="hub-page">
+    <div class="hub-page-head">
+      <SectionMarker label="Error 404" kana="迷子" />
+      <h1 class="hub-page-title">Page not found.</h1>
+      <p class="hub-page-lead">This link may be out of date. You can still browse my work or catch up on the journal.</p>
+    </div>
+    <div class="hub-hero-cta">
+      <Button href="/" icon="arrow">Back home</Button>
+      <Button href="/blog/" variant="secondary">Read the journal</Button>
+    </div>
+  </div>
+</Base>

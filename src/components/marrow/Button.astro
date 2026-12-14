@@ -11,7 +11,7 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'size'> {
   icon?: 'arrow' | 'external';
   iconPosition?: 'start' | 'end';
   block?: boolean;
-  href?: string;
+  href: string;
   class?: string;
 }
 
@@ -30,10 +30,9 @@ const cls = ['mt-btn', `mt-btn-${variant}`, `mt-btn-${size}`, block ? 'mt-btn-bl
   .filter(Boolean)
   .join(' ');
 
-const Tag = href ? 'a' : 'button';
 ---
 
-<Tag class={cls} href={href} {...rest}>
+<a class={cls} href={href} {...rest}>
   {
     icon && iconPosition === 'start' && (
       <span class="mt-btn-ico">
@@ -57,4 +56,4 @@ const Tag = href ? 'a' : 'button';
       </span>
     )
   }
-</Tag>
+</a>

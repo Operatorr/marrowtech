@@ -16,8 +16,8 @@ const { posts } = Astro.props;
 <section class="hub-section hub-journal" id="journal">
   <div class="hub-section-head">
     <div class="hub-section-headrow">
-      <SectionMarker index="02" label="Journal" kana="日誌" tone="violet" />
-      <a class="hub-section-more" href="/blog">All posts<span class="jp">記事</span></a>
+      <h2><SectionMarker index="02" label="Journal" kana="日誌" tone="violet" /></h2>
+      <a class="hub-section-more" href="/blog/">All posts<span class="jp">記事</span></a>
     </div>
     <p class="hub-section-lead">
       Notes on what I'm building — engineering, tooling and the occasional teardown.
@@ -28,6 +28,8 @@ const { posts } = Astro.props;
     {
       posts.map((post, i) => (
         <PostCard
+          heading="h3"
+          feature={posts.length === 1}
           title={post.data.title}
           description={post.data.description}
           href={`/blog/${post.id}/`}
@@ -41,6 +43,6 @@ const { posts } = Astro.props;
   </div>
 
   <div class="hub-journal-more">
-    <Button variant="secondary" icon="arrow" href="/blog">Read the journal</Button>
+    <Button variant="secondary" icon="arrow" href="/blog/">Read the journal</Button>
   </div>
 </section>

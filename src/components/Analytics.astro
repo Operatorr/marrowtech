@@ -1,0 +1,73 @@
+---
+const enabled = import.meta.env.PROD && import.meta.env.PUBLIC_ENABLE_ANALYTICS === 'true';
+---
+
+{enabled && (
+  <details class="analytics" data-analytics hidden>
+    <summary>Analytics</summary>
+    <p>Allow anonymous page counts with Vercel Web Analytics? <a href="/privacy/">Privacy notice</a></p>
+    <button type="button" aria-pressed="false">Allow analytics</button>
+  </details>
+)}
+
+<script>
+  import { inject } from '@vercel/analytics';
+
+  function initAnalytics() {
+    const panel = document.querySelector<HTMLElement>('[data-analytics]');
+    const button = panel?.querySelector('button');
+    if (!panel || !button) return;
+
+    const key = 'marrowtech-analytics';
+    let allowed = false;
+    try {
+      allowed = localStorage.getItem(key) === 'yes';
+    } catch {
+      return; // Storage unavailable. Leave analytics off.
+    }
+
+    const render = () => {
+      button.setAttribute('aria-pressed', String(allowed));
+      button.textContent = allowed ? 'Turn analytics off' : 'Allow analytics';
+    };
+
+    function start() {
+      inject({
+        framework: 'astro',
+        basePath: import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_BASEPATH,
+        beforeSend(event) {
+          if (localStorage.getItem(key) !== 'yes') return null;
+          const url = new URL(event.url, location.origin);
+          return { ...event, url: url.origin + url.pathname };
+        },
+      }, import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
+    }
+
+    panel.hidden = false;
+    render();
+    if (allowed) start();
+    button.addEventListener('click', () => {
+      try {
+        if (allowed) localStorage.removeItem(key);
+        else localStorage.setItem(key, 'yes');
+      } catch {
+        button.textContent = 'Unable to save preference';
+        return;
+      }
+      allowed = !allowed;
+      render();
+      if (allowed) start();
+      else location.reload();
+    });
+  }
+  initAnalytics();
+</script>
+
+<style>
+  .analytics { min-width: 0; }
+  summary, button { cursor: pointer; }
+  summary { padding: 12px 0; }
+  p { max-width: 28ch; margin-bottom: 12px; }
+  a { text-decoration: underline; }
+  button { padding: 10px 16px; background: var(--surface-card); border: 1px solid var(--text-secondary); }
+</style>

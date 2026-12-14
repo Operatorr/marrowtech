@@ -15,10 +15,10 @@ const onBlog = path.startsWith('/blog');
       <span class="hub-logo-mark">骨</span>
       <span class="hub-logo-word">marrowtech</span>
     </a>
-    <nav class="hub-nav-links">
+    <nav class="hub-nav-links" aria-label="Main">
       <a href="/#work">Work<span class="jp">作品</span></a>
       <a href="/#about">About<span class="jp">経歴</span></a>
-      <a href="/blog" aria-current={onBlog ? 'page' : undefined}>Journal<span class="jp">日誌</span></a>
+      <a href="/blog/" aria-current={onBlog ? 'page' : undefined}>Journal<span class="jp">日誌</span></a>
       <a href="/#contact">Contact<span class="jp">連絡</span></a>
     </nav>
     <div class="hub-nav-right">

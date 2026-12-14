@@ -36,3 +36,14 @@ safe to delete; nothing under `src/` imports from it.
 | `pnpm dev`     | Start the dev server at `localhost:4321`     |
 | `pnpm build`   | Build the production site to `./dist/`        |
 | `pnpm preview` | Preview the production build locally          |
+
+## Launch checks
+
+Use Node 22.23.4 or newer. The frozen lockfile was tested with pnpm 10.34.10 and 12.16.1. Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test` and `pnpm audit`. Tests build the site and check routes, links, headings, social previews, the feed and the sitemap. Run them without `EVIDENCE_FIXTURES`.
+
+The production hostname is `www.marrowtech.app`. Keep Vercel’s redirect from the bare domain. Review the privacy and terms pages against the hosting account and email practices before deploying.
+
+- Set `workingDraft: true` on unfinished journal entries. The shared post query excludes them from routes, listings and RSS. Keep synthetic posts and their downloads in `fixtures/journal/`. Files in `public/` are always accessible.
+- The old Omega draft and fixture URLs have temporary redirects in `vercel.json`. Remove the corresponding redirect when publishing a finished article at one of those URLs.
+- Project previews live in `src/assets/previews/`. Astro generates responsive WebP versions. Pages without cover art use `public/social-projects.png`.
+- Analytics is off by default. To offer it, enable [Web Analytics in the Vercel project](https://vercel.com/docs/analytics/quickstart), set `PUBLIC_ENABLE_ANALYTICS=true` in the production environment and rebuild. Only visitors who opt in through the footer load the analytics script. Verify opt-in and withdrawal using the production domain after deployment.

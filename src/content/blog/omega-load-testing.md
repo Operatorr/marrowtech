@@ -993,7 +993,7 @@ The formula sheet, full bit layouts, reproduction steps, and sources follow belo
 [bf6-x30]: https://x.com/tiggr_/status/1983276616928383071
 [bf6-64]: https://www.inkl.com/news/we-are-subservient-to-the-players-battlefield-6-ditched-128-player-matches-in-favour-of-classic-64-players-after-it-didn-t-catch-on-in-battlefield-2042
 [bf3-256]: https://www.gamerevolution.com/news/137-battlefield-3-can-handle-256-players-goes-intimate-instead
-[bf2042-41]: https://www.ea.com/en-gb/games/battlefield/battlefield-2042/news/battlefield-2042-update-notes-4-1
+[bf2042-41]: https://forums.ea.com/blog/battlefield-game-info-hub-en/battlefield-2042---update-4-1/7003370
 [bf2042-faq]: https://www.ea.com/en/games/battlefield/battlefield-2042/faq
 [sc-eptu]: https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-0-eptu-patch-notes
 [mag-psblog]: https://blog.playstation.com/?p=44305
@@ -1005,7 +1005,7 @@ The formula sheet, full bit layouts, reproduction steps, and sources follow belo
 [blz-aq]: https://news.blizzard.com/en-gb/world-of-warcraft/23504702/engineer-s-workshop-recreating-the-ahn-qiraj-war-effort
 [celestalon]: https://us.forums.blizzard.com/en/wow/t/please-fix-spell-batching/437862/4
 [claypool]: https://ftp.cs.wpi.edu/pub/techreports/pdf/06-13.pdf
-[molnar]: https://regi.hiradastechnika.hu/data/upload/file/2008/2008_1/HT_0801a-8.pdf
+[molnar]: https://www.hiradastechnika.hu/documents/4743302/4815717/HT_2008_1.pdf#page=42
 [drakes1]: https://www.eveonline.com/article/fixing-lag-drakes-of-destiny-part-1-1
 [eve-tidi]: https://www.eveonline.com/news/view/introducing-time-dilation-tidi
 [br5rb]: https://www.eveonline.com/news/view/the-bloodbath-of-b-r5rb

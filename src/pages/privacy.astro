@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, CONTACT_EMAIL } from '../consts';
+---
+
+<Base title="Privacy — marrowtech" description="How this portfolio handles website visits, optional analytics and email inquiries.">
+  <article class="hub-article">
+    <h1 class="hub-article-title">Privacy</h1>
+    <div class="mt-prose">
+      <p>I’m {AUTHOR}, based in Stockholm, Sweden. I’m responsible for how this portfolio handles your personal information. You can reach me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+      <h2>Visiting the site</h2>
+      <p>Vercel hosts this site. To deliver pages and keep the site secure, Vercel receives technical details such as your IP address, browser, request time and the page you request. My legal basis is my legitimate interest in operating a reliable, secure website.</p>
+      <p>Vercel manages infrastructure logs under its retention policies. It may process data outside the European Economic Area. Its <a href="https://vercel.com/legal/dpa">data processing agreement</a> describes its safeguards for international transfers, including standard contractual clauses.</p>
+      <p>Fonts and project screenshots load from this site. When you follow a link to a separate project or social network, that site’s privacy policy applies.</p>
+
+      <h2>Optional analytics</h2>
+      <p>This site sets no advertising cookies. Where available, <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a> runs only with your consent. It counts page views and aggregates information such as referring sites, approximate location, browser and device type. I use these statistics to see which pages people read.</p>
+      <p>Analytics is off by default. You can opt in or withdraw consent under “Analytics” in the footer when the feature is available. Your browser stores an opt-in locally until you turn it off or clear site data. Withdrawing consent stops future measurement. If the control is absent, analytics is off.</p>
+
+      <h2>Email</h2>
+      <p>The contact link opens your email app. If you send a message, I use your address and the information you provide to reply and follow up. I rely on my legitimate interest in handling inquiries, or on taking steps you request before entering a contract. I keep correspondence for as long as needed to handle the inquiry and meet any legal obligations.</p>
+
+      <h2>Your rights</h2>
+      <p>Email me to ask for access, correction, deletion, restriction or a copy of your data in a portable format, or to object to processing. These rights depend on the circumstances. You can also file a complaint with <a href="https://www.imy.se/en/">Sweden’s Authority for Privacy Protection</a>.</p>
+    </div>
+  </article>
+</Base>

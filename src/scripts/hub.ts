@@ -20,54 +20,38 @@ function initNav() {
 /* ---- Hero: stream the display headline char-by-char ---- */
 function initHero() {
   const host = document.querySelector<HTMLElement>('[data-hero-title]');
-  if (!host) return;
-  const lineEls = Array.from(host.querySelectorAll<HTMLElement>('.ln'));
-  if (!lineEls.length) return;
+  if (!host || reduce()) return;
 
-  const lines = lineEls.map((el) => ({
-    el,
-    text: el.dataset.line ?? '',
-    delay: Number(el.dataset.delay ?? 0),
-    speed: Number(el.dataset.speed ?? 46),
-    done: false,
-    started: false,
-  }));
-
-  if (reduce()) {
-    lines.forEach((l) => { l.el.textContent = l.text; });
-    return;
-  }
-
+  const lines = Array.from(host.querySelectorAll<HTMLElement>('.ln'));
+  host.setAttribute('aria-label', lines.map((line) => line.textContent?.trim()).join(' '));
   const caret = document.createElement('i');
   caret.className = 'cr';
 
-  const updateCaret = () => {
-    let owner: HTMLElement | null = null;
-    for (let i = 0; i < lines.length; i++) {
-      const prevDone = lines.slice(0, i).every((p) => p.done);
-      if (prevDone && !lines[i].done) { owner = lines[i].el; break; }
-    }
-    if (owner) owner.appendChild(caret);
-    else if (caret.parentElement) caret.parentElement.removeChild(caret);
-  };
+  // Keep the remaining text in the layout so wrapped lines don't move the buttons.
+  lines.forEach((line, index) => {
+    const text = line.textContent ?? '';
+    const visible = document.createTextNode('');
+    const pending = document.createElement('span');
+    pending.className = 'pending';
+    pending.textContent = text;
+    line.replaceChildren(visible, pending);
+    if (index === 0) pending.before(caret);
 
-  lines.forEach((l) => { l.el.textContent = ''; });
-  updateCaret();
-
-  lines.forEach((line) => {
-    window.setTimeout(() => {
-      line.started = true;
-      let i = 0;
-      const tick = () => {
-        i++;
-        line.el.textContent = line.text.slice(0, i);
-        updateCaret();
-        if (i < line.text.length) window.setTimeout(tick, line.speed);
-        else { line.done = true; updateCaret(); }
-      };
-      if (line.text.length) tick();
-      else { line.done = true; updateCaret(); }
-    }, line.delay);
+    let length = 0;
+    const tick = () => {
+      length++;
+      visible.data = text.slice(0, length);
+      pending.textContent = text.slice(length);
+      if (length < text.length) {
+        window.setTimeout(tick, Number(line.dataset.speed ?? 46));
+      } else {
+        pending.remove();
+        const next = lines[index + 1];
+        if (next) next.prepend(caret);
+        else caret.remove();
+      }
+    };
+    window.setTimeout(tick, Number(line.dataset.delay ?? 0));
   });
 }
 

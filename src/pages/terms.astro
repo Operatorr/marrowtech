@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { AUTHOR, CONTACT_EMAIL } from '../consts';
+---
+
+<Base title="Terms of use — marrowtech" description="Terms for reading and sharing projects, journal posts and technical results on marrowtech.">
+  <article class="hub-article">
+    <h1 class="hub-article-title">Terms of use</h1>
+    <div class="mt-prose">
+      <p>This is {AUTHOR}’s personal portfolio and journal. These terms cover the material on this website. Separate applications, repositories and services have their own terms and licences.</p>
+
+      <h2>Sharing my work</h2>
+      <p>You’re welcome to share links to these pages. Please credit the author when quoting material. Unless a separate licence or applicable law allows reuse, ask the rights holder before republishing text, illustrations, screenshots or code. Third-party names and marks belong to their owners.</p>
+
+      <h2>Technical results</h2>
+      <p>Journal entries and <a href="/evidence/">capacity reports</a> describe specific builds, hardware and test conditions. Results may change. Check the dates, assumptions and limitations before using a result in your own planning.</p>
+
+      <h2>Questions or corrections</h2>
+      <p>If you find an error or want permission to reuse my work, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The <a href="/privacy/">privacy notice</a> explains how I handle messages and website visits.</p>
+    </div>
+  </article>
+</Base>
